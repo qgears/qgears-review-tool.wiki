@@ -18,3 +18,6 @@
  * Press '**Finish**' if you want to save the review on behalf of your user
  * If you want to save the review on behalf of someone else, click the '**Next**' button
   * edit the '**User**' field, then click '**Finish**'
+
+* Repeat the above process for all the files in the review tool main view
+ * the '**Review source set todo list**' view helps to summarize the files you still have to review
