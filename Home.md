@@ -29,7 +29,7 @@ export SRCDIR=$HOME/qreviewtool-svn
 mkdir $SRCDIR
 svn co file://$HOME/temp/qgears-svn-replica/qgears-review-tool/trunk ```$SRCDIR```
 ```
-## Creating the review tool configuration
+## User-specific configuration
 
 Create a folder for the reviews and review configurations in ```$SRCDIR```, let's call it 'review':
 ```
@@ -41,27 +41,39 @@ Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will 
 export $USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
 mkdir -p $USER_SETTINGS_DIR
 ```
-Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste the template below:
+Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste and execute the command below:
 ```
 echo "# QGears Review tool user-specific config file
 config=$REVIEWDIR/config-qreviewtool
 map.qreviewsvn_workingcopy=$SRCDIR
-annotationsfolder.1=review-$USER
-annotationsfolder.2=review-ben
-annotationsfolder.3=review-charlie
 " > $USER_SETTINGS_DIR/sourcefoldermappings.properties
 ```
 Explanation of the entries:
 
-* **config**: absolute path of a subdirectory with settings and saved code reviews specific to reviewing a software project
 * **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
-* **annotationsfolder.#** where # is a number; at least 1: the names of the subfolders within the $REVIEWDIR, containing one person's code reviews 
+* **config**: absolute path of a subdirectory with settings and saved code reviews specific to reviewing a software project - more detailed information in the next chapter
 
-# Assembling the Eclipse workspace 
+## Project-specific configuration
 
-For the rest of the tutorial, use an Eclipse installation, into which the QGears Review Tool is preinstalled according to the INSTALL.md file found in the qgears-review-tool github repo.
+For a review, the following further configuration must be provided:
+* one (or more) directories, in which, reviewed files are to be searched recusrively
+```
+TODO command to create a sample
+```
+* patterns for filtering the source code files
+```
+TODO command to create a sample
+```
+* a filter for specifying set of files which are subject to review
+```
+TODO command to create a sample
+```
 
-In this Eclipse, create a workspace, into which the projects from ```$SRCDIR``` are all imported. This will help to avoid syntax errors and dependency problems which would bother the tutorial.
+## Assembling the Eclipse workspace 
+
+For the rest of the tutorial, use an Eclipse installation, into which the QGears Review Tool is preinstalled according to the [INSTALL.md](/qgears/qgears-review-tool/blob/master/INSTALL.md) file found in the qgears-review-tool github repo.
+
+In this Eclipse, create a workspace, into which the projects from ```$SRCDIR``` are all imported.
 
 Now you have a workspace with 5 projects imported, all at revision 1:
 
