@@ -62,14 +62,16 @@ export $USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
 mkdir -p $USER_SETTINGS_DIR
 ```
 
-Create a file called 'sourcefoldermappings.properties' in the $USER_SETTINGS_DIR directory. This will be the above mentioned main configuration file. Fill the template below and use the filled text as the content of the 'sourcefoldermappings.properties' file:
+Create a file called ```sourcefoldermappings.properties``` in the $USER_SETTINGS_DIR directory. This will be the above mentioned main configuration file. Copy-paste the template below:
 
 ```
+echo "# QGears Review tool user-specific config file
 config=$REVIEWDIR/config-qreviewtool
 map.qreviewsvn_workingcopy=$SRCDIR
 annotationsfolder.1=review-$USER
 annotationsfolder.2=review-ben
 annotationsfolder.3=review-charlie
+" > $USER_SETTINGS_DIR/sourcefoldermappings.properties
 ```
 
 Explanation of the entries:
