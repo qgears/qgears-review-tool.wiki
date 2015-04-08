@@ -1,10 +1,12 @@
-# QGears Review Tool Wiki
+# Tutorial
 
-After reading README.md on what QGears Review Tool is, and having the installation successfully accomplished with the help of INSTALL.md, additional handcrafted configuration is necessary to use the tool. The following tutorial will help through creating the configuration files, resulting in a setup that allows reviewing a subset of the source code of the QGears Review tool itself.
+The goal of this tutorial is to review the source code of the QGears Review tool itself, presenting common usage scenarios and a recommended review workflow.
 
-Note that this document assumes a basic knowledge of Eclipse, SVN and Subversive from the reader. As the QGears Review Tool supports reviewing files only in SVN repositories, the SVN interface of GitHub will be used. During the tutorial, keep a command line terminal ready at hand, and use the same session all the way up the line!
+Note that this document assumes a basic knowledge of Eclipse, SVN and Subversive from the reader.
 
-# Preparing the demo environment
+## Preparing the demo environment
+
+After reading README.md on what QGears Review Tool is, and having the installation successfully accomplished with the help of INSTALL.md, additional handcrafted configuration is necessary to use the tool. As the QGears Review Tool supports reviewing files only in SVN repositories, the SVN interface of GitHub will be used. During the tutorial, keep a command line terminal ready at hand, and use the same session all the way up the line.
 
 The content of the qgears-review-tool github repo repository will be replicated into local SVN repo in the example. Your commits will land in there, without requiring to set up an SVN server just for the example.
 
@@ -27,7 +29,7 @@ export SRCDIR=$HOME/qreviewtool-svn
 mkdir $SRCDIR
 svn co file://$HOME/temp/qgears-svn-replica/qgears-review-tool/trunk ```$SRCDIR```
 ```
-# Configuration
+## Creating the review tool configuration
 
 Create a folder for the reviews and review configurations in ```$SRCDIR```, let's call it 'review':
 ```
@@ -55,7 +57,7 @@ Explanation of the entries:
 * **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
 * **annotationsfolder.#** where # is a number; at least 1: the names of the subfolders within the $REVIEWDIR, containing one person's code reviews 
 
-# Writing the first review
+# Assembling the Eclipse workspace 
 
 For the rest of the tutorial, use an Eclipse installation, into which the QGears Review Tool is preinstalled according to the INSTALL.md file found in the qgears-review-tool github repo.
 
