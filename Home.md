@@ -27,18 +27,6 @@ export SRCDIR=$HOME/qreviewtool-svn
 mkdir $SRCDIR
 svn co file://$HOME/temp/qgears-svn-replica/qgears-review-tool/trunk ```$SRCDIR```
 ```
-For the rest of the tutorial, use an Eclipse installation, into which the QGears Review Tool is preinstalled according to the INSTALL.md file found in the qgears-review-tool github repo.
-
-In this Eclipse, create a workspace, into which the projects from ```$SRCDIR``` are all imported. This will help to avoid syntax errors and dependency problems which would bother the tutorial.
-
-Now you have a workspace with 5 projects imported, all at revision 1:
-
-* hu.qgears.review
-* hu.qgears.review.build
-* hu.qgears.review.eclipse.ui
-* hu.qgears.review.feature
-* hu.qgears.sonar.client
-
 # Configuration
 
 Create a folder for the reviews and review configurations in ```$SRCDIR```, let's call it 'review':
@@ -46,7 +34,7 @@ Create a folder for the reviews and review configurations in ```$SRCDIR```, let'
 export REVIEWDIR=$SRCDIR/review
 mkdir -p $REVIEWDIR
 ```
-Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will store  (only) your main, user-specific configuration file for the QGears Review Tool, and:
+Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will store  (only) your main, user-specific configuration file:
 ```
 export $USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
 mkdir -p $USER_SETTINGS_DIR
@@ -67,4 +55,17 @@ Explanation of the entries:
 * **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
 * **annotationsfolder.#** where # is a number; at least 1: the names of the subfolders within the $REVIEWDIR, containing one person's code reviews 
 
-TO BE CONTINUED
+# Writing the first review
+
+For the rest of the tutorial, use an Eclipse installation, into which the QGears Review Tool is preinstalled according to the INSTALL.md file found in the qgears-review-tool github repo.
+
+In this Eclipse, create a workspace, into which the projects from ```$SRCDIR``` are all imported. This will help to avoid syntax errors and dependency problems which would bother the tutorial.
+
+Now you have a workspace with 5 projects imported, all at revision 1:
+
+* hu.qgears.review
+* hu.qgears.review.build
+* hu.qgears.review.eclipse.ui
+* hu.qgears.review.feature
+* hu.qgears.sonar.client
+
