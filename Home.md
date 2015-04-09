@@ -66,14 +66,19 @@ mkdir -p $SAMPLE_FILESET_DIR
 echo "whitelistfileset
 
 #
-# File set definition that contains all classes that needed to be reviewed.
-# Source files must be specified by valid Java regular expressions.
+# File set definition that contains all
+# classes that needed to be reviewed.
+# Source files must be specified by 
+# valid Java regular expressions.
 #
 
-# Critical codes used by both the web and Eclipse user interfaces, except the code of the web interface itself
+# Critical codes used by both the web 
+# and Eclipse user interfaces, except 
+# the code of the web interface itself
 .*/hu.qgears.review/.*(^web).*java
 
-# Controller code of most commonly used functionality
+# Controller code of most commonly used 
+# functionality
 .*/CreateReviewEntryAction.java
 .*/CompareWithHeadAction.java
 
