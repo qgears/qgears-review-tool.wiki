@@ -38,7 +38,7 @@ mkdir -p $REVIEWDIR
 ```
 Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will store  (only) your main, user-specific configuration file:
 ```
-export $USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
+export USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
 mkdir -p $USER_SETTINGS_DIR
 ```
 Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste and execute the command below:
@@ -76,7 +76,7 @@ echo "**/*.java
 ```
 * a filter for specifying set of files which are subject to review:
 ```
-export $SAMPLE_FILESET_DIR=$REVIEW_PRJ_CFG_DIR/filesets/set1
+export SAMPLE_FILESET_DIR=$REVIEW_PRJ_CFG_DIR/filesets/set1
 mkdir -p $SAMPLE_FILESET_DIR
 echo "whitelistfileset
 
