@@ -48,25 +48,35 @@ config=$REVIEWDIR/config-qreviewtool
 map.qreviewsvn_workingcopy=$SRCDIR
 " > $USER_SETTINGS_DIR/sourcefoldermappings.properties
 ```
-Explanation of the entries:
+Explanation of the config file entries:
 
 * **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
 * **config**: absolute path of a subdirectory with settings and saved code reviews specific to reviewing a software project - more detailed information in the next chapter
 
 ## Project-specific configuration
 
+The project-specific configuration is shared between all the reviewers, and serves the following purposes:
+* identifies the SCM working copy root(s) into which source code is checked out
+* identifies files which are subject to review
+
 For a review, the following further configuration must be provided:
-* one (or more) directories, in which, reviewed files are to be searched recusrively
+* one (or more) directories, in which, reviewed files are to be searched recursively:
 ```
-TODO command to create a sample
+export REVIEW_PRJ_CFG_DIR=$REVIEWDIR/config-qreviewtool
+echo "svn qreviewsvn_workingcopy
+" > $REVIEW_PRJ_CFG_DIR/sourcefolders
 ```
-* patterns for filtering the source code files
+ * the entry beginning with ```svn $projectname``` refers to a ```map.$projectname=$SRCDIR``` entry in your ```sourcefoldermappings.properties``` file, determining into which directory exactly the reviewed project is checked out on your workstation
+ * one or more of these entries may be specified, allowing complex projects to be reviewed from multiple SCM repositories
+* patterns for filtering the source code files:
 ```
-TODO command to create a sample
+echo "**/*.java
+" > $REVIEW_PRJ_CFG_DIR/sourcefoldermappings.properties
 ```
-* a filter for specifying set of files which are subject to review
+* a filter for specifying set of files which are subject to review:
 ```
-TODO command to create a sample
+echo "qreviewsvn_workingcopy
+" > $USER_SETTINGS_DIR/sourcefoldermappings.properties
 ```
 
 ## Assembling the Eclipse workspace 
