@@ -5,7 +5,8 @@ For convenience, a perspective is defined called **Q-gears review tool**. This p
 ## Prerequisites
 * an Eclipse workspace installed and reviewed
 * the review tool installed and configured
-* an Eclipse running with the '**Q-Gears review tool perspective**' open
+* an Eclipse running with the '**Q-Gears review tool**' perspective open
+ * first time, an error message will pop up because no personal review  configuration file has been specified
 
 ## Reviewing a file
 * Open a source set in the '**Review tool main view**'!
