@@ -119,3 +119,7 @@ Now you have a workspace with 5 projects imported, all at revision 1:
 * hu.qgears.sonar.client
 
 In order to follow the changes of the review itself, it is strongly advised to import the ```$REVIEWDIR``` into the workspace, as a generic project and commit it into the SVN.
+
+Specify your personal configuration file (```sourcefoldermappings.properties```) via **Window** menu > **Preferences** > **Review tool preferences** > **Configuration file path** > **Browse**
+
+For convenience, a perspective is defined to aid the review process. The name of this perspective is ```Q-gears review tool```. Assumption of the following parts of the tutorial is having this perspective open.
