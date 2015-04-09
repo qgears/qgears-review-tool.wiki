@@ -43,8 +43,9 @@ mkdir -p $USER_SETTINGS_DIR
 ```
 Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste and execute the command below:
 ```
+export REVIEW_PRJ_CFG_DIR=$REVIEWDIR/config-qreviewtool
 echo "# QGears Review tool user-specific config file
-config=$REVIEWDIR/config-qreviewtool
+config=$REVIEW_PRJ_CFG_DIR
 map.qreviewsvn_workingcopy=$SRCDIR
 " > $USER_SETTINGS_DIR/sourcefoldermappings.properties
 ```
@@ -62,7 +63,6 @@ The project-specific configuration is shared between all the reviewers, and serv
 For a review, the following further configuration must be provided:
 * one (or more) directories, in which, reviewed files are to be searched recursively:
 ```
-export REVIEW_PRJ_CFG_DIR=$REVIEWDIR/config-qreviewtool
 echo "svn qreviewsvn_workingcopy
 " > $REVIEW_PRJ_CFG_DIR/sourcefolders
 ```
@@ -109,4 +109,4 @@ Now you have a workspace with 5 projects imported, all at revision 1:
 * hu.qgears.review.feature
 * hu.qgears.sonar.client
 
-In order to follow the changes of the review itself, it is strongly advised to import the $REVIEWDIR into the workspace, as a generic project.
+In order to follow the changes of the review itself, it is strongly advised to import the ```$REVIEWDIR``` into the workspace, as a generic project.
