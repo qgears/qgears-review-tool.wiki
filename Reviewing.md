@@ -1,4 +1,6 @@
-# Reviewing
+# Reviewing in the Eclipse UI
+
+For convenience, a perspective is defined called **Q-gears review tool**. This part of the tutorial assumes this perspective to be selected.
 
 ## Prerequisites
 * an Eclipse workspace installed and reviewed
