@@ -68,15 +68,31 @@ echo "svn qreviewsvn_workingcopy
 ```
  * the entry beginning with ```svn $projectname``` refers to a ```map.$projectname=$SRCDIR``` entry in your ```sourcefoldermappings.properties``` file, determining into which directory exactly the reviewed project is checked out on your workstation
  * one or more of these entries may be specified, allowing complex projects to be reviewed from multiple SCM repositories
+
 * patterns for filtering the source code files:
 ```
 echo "**/*.java
-" > $REVIEW_PRJ_CFG_DIR/sourcefoldermappings.properties
+" > $REVIEW_PRJ_CFG_DIR/sourcefilepatterns
 ```
 * a filter for specifying set of files which are subject to review:
 ```
-echo "qreviewsvn_workingcopy
-" > $USER_SETTINGS_DIR/sourcefoldermappings.properties
+export $SAMPLE_FILESET_DIR=$REVIEW_PRJ_CFG_DIR/filesets/set1
+mkdir -p $SAMPLE_FILESET_DIR
+echo "whitelistfileset
+
+#
+# File set definition that contains all classes that needed to be reviewed.
+# Source files must be specified by valid Java regular expressions.
+#
+
+# Critical codes used by both the web and Eclipse user interfaces, except the code of the web interface itself
+.*/hu.qgears.review/.*(^web).*java
+
+# Controller code of most commonly used functionality
+.*/CreateReviewEntryAction.java
+.*/CompareWithHeadAction.java
+
+" > $SAMPLE_FILESET_DIR/filesetdefinition
 ```
 
 ## Assembling the Eclipse workspace 
@@ -93,3 +109,4 @@ Now you have a workspace with 5 projects imported, all at revision 1:
 * hu.qgears.review.feature
 * hu.qgears.sonar.client
 
+In order to follow the changes of the review itself, it is strongly advised to import the $REVIEWDIR into the workspace, as a generic project.
