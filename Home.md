@@ -29,44 +29,29 @@ export SRCDIR=$HOME/qreviewtool-svn
 mkdir $SRCDIR
 svn co file://$HOME/temp/qgears-svn-replica/qgears-review-tool/trunk ```$SRCDIR```
 ```
-## User-specific configuration
-
-Create a folder for the reviews and review configurations in ```$SRCDIR```, let's call it 'review':
-```
-export REVIEWDIR=$SRCDIR/review
-mkdir -p $REVIEWDIR
-```
-Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will store  (only) your main, user-specific configuration file:
-```
-export USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
-mkdir -p $USER_SETTINGS_DIR
-```
-Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste and execute the command below:
-```
-export REVIEW_PRJ_CFG_DIR=$REVIEWDIR/config-qreviewtool
-echo "# QGears Review tool user-specific config file
-config=$REVIEW_PRJ_CFG_DIR
-map.qreviewsvn_workingcopy=$SRCDIR
-" > $USER_SETTINGS_DIR/sourcefoldermappings.properties
-```
-Explanation of the config file entries:
-
-* **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
-* **config**: absolute path of a subdirectory with settings and saved code reviews specific to reviewing a software project - more detailed information in the next chapter
-
 ## Project-specific configuration
 
 The project-specific configuration is shared between all the reviewers, and serves the following purposes:
 * identifies the SCM working copy root(s) into which source code is checked out
 * identifies files which are subject to review
 
-For a review, the following further configuration must be provided:
+Create a folder for the reviews and review configurations in ```$SRCDIR```, let's call it 'review':
+```
+export REVIEWDIR=$SRCDIR/review
+mkdir -p $REVIEWDIR
+```
+Create a folder for storing the configuration files and review data:
+```
+export REVIEW_PRJ_CFG_DIR=$REVIEWDIR/config-qreviewtool
+mkdir -p $REVIEW_PRJ_CFG_DIR
+```
+The following further configuration must be provided:
 * one (or more) directories, in which, reviewed files are to be searched recursively:
 ```
 echo "svn qreviewsvn_workingcopy
 " > $REVIEW_PRJ_CFG_DIR/sourcefolders
 ```
- * the entry beginning with ```svn $projectname``` refers to a ```map.$projectname=$SRCDIR``` entry in your ```sourcefoldermappings.properties``` file, determining into which directory exactly the reviewed project is checked out on your workstation
+ * the entry beginning with ```svn $projectname``` refers to a ```map.$projectname=$SRCDIR``` entry in your ```sourcefoldermappings.properties``` file (see below), determining into which directory exactly the reviewed project is checked out on your workstation
  * one or more of these entries may be specified, allowing complex projects to be reviewed from multiple SCM repositories
 
 * patterns for filtering the source code files:
@@ -94,6 +79,25 @@ echo "whitelistfileset
 
 " > $SAMPLE_FILESET_DIR/filesetdefinition
 ```
+
+## User-specific configuration
+
+Create a subfolder in ```$REVIEWDIR```, called ```settings-$USER```, which will store  (only) your main, user-specific configuration file:
+```
+export USER_SETTINGS_DIR=$REVIEWDIR/settings-$USER
+mkdir -p $USER_SETTINGS_DIR
+```
+Create your personal, main configuration file called ```sourcefoldermappings.properties``` in the ```$USER_SETTINGS_DIR``` directory - for the sake of simplicity, copy-paste and execute the command below:
+```
+echo "# QGears Review tool user-specific config file
+config=$REVIEW_PRJ_CFG_DIR
+map.qreviewsvn_workingcopy=$SRCDIR
+" > $USER_SETTINGS_DIR/sourcefoldermappings.properties
+```
+Explanation of the config file entries:
+
+* **map.qreviewsvn_workingcopy**: the root directory of an SVN working copy of the reviewed software project - note that more than one map* entry may be present in a sourcefoldermappings.properties file, as the reviewed files may be contained in more than one SCM repositories
+* **config**: absolute path of a subdirectory with settings and saved code reviews specific to reviewing a software project - more detailed information in the next chapter
 
 ## Assembling the Eclipse workspace 
 
