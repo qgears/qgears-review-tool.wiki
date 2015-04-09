@@ -118,4 +118,4 @@ Now you have a workspace with 5 projects imported, all at revision 1:
 * hu.qgears.review.feature
 * hu.qgears.sonar.client
 
-In order to follow the changes of the review itself, it is strongly advised to import the ```$REVIEWDIR``` into the workspace, as a generic project.
+In order to follow the changes of the review itself, it is strongly advised to import the ```$REVIEWDIR``` into the workspace, as a generic project and commit it into the SVN.
