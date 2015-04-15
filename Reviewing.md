@@ -19,6 +19,7 @@ If a file is either in **OLD** or **TODO** state it has to be reviewed again.
 
 The following state chart summarizes the most frequent state transitions of a file, from the aspect of reviewing:
 
+![States of a file from the aspect of reviewing](images/hu.qgears.review.filestates.png)
 
 # Reviewing in the Eclipse UI
 
