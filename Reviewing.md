@@ -1,17 +1,26 @@
 # Supported workflow
 
-The goal of a review is to reach a state of a ''file set'' in which all files are reviewed. This implicitly means that a review process is related to one ''file set''. 
+The goal of a review is to reach a state of a *file set* in which all files are reviewed. 
 
-All the reviewers have to iterate all over all files in the ''file set'', and perform the following actions:
-* setting the state of files to either of these
- * '''OK''', if the reviewer approves the file as is, judging that no modification is required
- * '''TODO''', if the reviewer finds that the file cannot be approved as is, and need modification
- * '''OFF''', if the reviewer recommends that the specific file should not be the part of the file set 
+All the reviewers have to iterate all over all files in the *file set*, review them and set the state of files to either of the ones below:
+ * **OK**, if the reviewer approves the file as is, judging that no modification is required
+ * **TODO**, if the reviewer finds that the file cannot be approved as is, and need modification - in this case, adding textual reasoning is strongly advised
+ * **OFF**, if the reviewer recommends that the specific file should not be the part of the file set 
+
+Note that a review and the state setting belongs to the specific SCM revision of the reviewed file present in the reviewers' workspace.
+
+After a file is marked with the **TODO** state, it either...
+* has to be corrected
+* or a reviewer must mark the last review as invalid if it is reasonable
+
+As modification are made and contents of a file changes, its SCM revision is incremented or changed: as a consequence, all **OK** reviews for that file become obsolete and the state of the file changes to **OLD**.
+
+If a file is either in **OLD** or **TODO** state it has to be reviewed again.
+
+The following state chart summarizes the most frequent state transitions of a file, from the aspect of reviewing:
 
 
 # Reviewing in the Eclipse UI
-
-
 
 For convenience, a perspective is defined called **Q-gears review tool**. This part of the tutorial assumes this perspective to be selected.
 
