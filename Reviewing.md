@@ -1,4 +1,17 @@
+# Supported workflow
+
+The goal of a review is to reach a state of a ''file set'' in which all files are reviewed. This implicitly means that a review process is related to one ''file set''. 
+
+All the reviewers have to iterate all over all files in the ''file set'', and perform the following actions:
+* setting the state of files to either of these
+ * '''OK''', if the reviewer approves the file as is, judging that no modification is required
+ * '''TODO''', if the reviewer finds that the file cannot be approved as is, and need modification
+ * '''OFF''', if the reviewer recommends that the specific file should not be the part of the file set 
+
+
 # Reviewing in the Eclipse UI
+
+
 
 For convenience, a perspective is defined called **Q-gears review tool**. This part of the tutorial assumes this perspective to be selected.
 
@@ -8,7 +21,7 @@ For convenience, a perspective is defined called **Q-gears review tool**. This p
 * an Eclipse running with the '**Q-Gears review tool**' perspective open
  * first time, an error message will pop up because no personal review  configuration file has been specified
 
-## Reviewing a file
+# Reviewing a file
 * Open a source set in the '**Review tool main view**'!
 * Double-click on a class to be reviewed to open it in the editor
 * Review the file
