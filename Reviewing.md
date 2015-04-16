@@ -57,7 +57,7 @@ For convenience, a perspective is defined called **Q-gears review tool**. This p
 
 ## Statistics
 
-The Review Tool allows the reviewers to keep track on the review process both from a general and personal aspect.
+The Review Tool allows the reviewers to **keep track on the review process** both from a process-specific and a personal aspect.
 
 ### Personal statistics
 
@@ -65,6 +65,7 @@ The Review Tool allows the reviewers to keep track on the review process both fr
 
 ### File set statistics
 
+* as collaboration of reviewers is managed via the SCM, always update your workspace, including your review folder to view the most recent state of review process
 * the '**Review source set statistics view**' provides an overall view on the progress of the review process, showing the state of all the files in the defined set
 
 ### Exporting statistics
