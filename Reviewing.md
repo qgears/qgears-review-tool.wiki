@@ -2,7 +2,7 @@
 
 The goal of a review process is to reach a state of a *file set* in which all files are reviewed. Acceptance criteria of reviewing is up to the user, but the default is that all files have to be reviewed and approved by at least two reviewers.
 
-A state is associated to all the files from the aspect of review; one of the ones defined in ![ReviewStatus.java](/qgears/qgears-review-tool/blob/master/hu.qgears.review/src/hu/qgears/review/report/ReviewStatus.java). Initially, the state of all files is **MISSING**.
+A state is associated to all the files from the aspect of review; one of the ones defined in [ReviewStatus.java](../../blob/master/hu.qgears.review/src/hu/qgears/review/report/ReviewStatus.java). Initially, the state of all files is **MISSING**, meaning no one has reviewed them.
 
 All the reviewers have to iterate all over all files in the *file set*, review them and set the state of files to either of the ones below:
  * **OK**, if the reviewer approves the file as is, judging that no modification is required
