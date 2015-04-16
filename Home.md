@@ -1,4 +1,4 @@
-# Tutorial
+# Getting started
 
 The goal of this tutorial is to review the source code of the QGears Review tool itself, presenting common usage scenarios and a recommended review workflow.
 
